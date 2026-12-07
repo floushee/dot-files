@@ -1,6 +1,9 @@
 vim.g.mapleader = " "
 
 vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>fm", function()
+    vim.lsp.buf.format({ bufnr = 0 })
+end, { desc = "Format current file" })
 vim.keymap.set("n", "<leader>r", "<Cmd>restart<CR>", { desc = "Reload Neovim config" })
 vim.keymap.set("n", "<leader>dn", function()
     vim.diagnostic.jump({ count = 1 })
